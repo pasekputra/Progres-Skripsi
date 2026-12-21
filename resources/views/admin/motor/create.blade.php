@@ -3,6 +3,11 @@
 @section('title', 'Tambah Motor')
 
 @section('content')
-    <x-admin.page-header title="Tambah Motor" subtitle="Tampilan halaman ini dibuat pada langkah berikutnya." />
-    <x-admin.empty-state title="Segera hadir" text="Halaman ini masih placeholder." />
+    <x-admin.page-header title="Tambah Motor" subtitle="Status awal otomatis “tersedia”." />
+
+    <form method="POST" action="{{ route('admin.motor.store') }}" enctype="multipart/form-data"
+          class="rounded-xl border border-orange-100 bg-white p-5 shadow-sm sm:p-6">
+        @csrf
+        @include('admin.motor.form', ['motor' => null])
+    </form>
 @endsection

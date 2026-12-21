@@ -11,6 +11,6 @@
     };
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize $warna"]) }}>
+<span {{ $attributes->merge(['class' => "inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize $warna"]) }}>
     {{ $status }}
 </span>

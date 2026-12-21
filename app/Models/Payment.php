@@ -13,6 +13,7 @@ class Payment extends Model
     public const STATUS_SUCCESS = 'success';
     public const STATUS_FAILED  = 'failed';
     public const STATUS_EXPIRED = 'expired';
+    public const STATUS_SELESAI = 'selesai';
 
     protected $table = 'payments';
 
@@ -26,8 +27,9 @@ class Payment extends Model
         'jumlah',
         'status',
         'id_xendit',
+        'invoice_url',
         'metode_pembayaran',
-        'bukti_pembayaran',
+         'dikembalikan_pada',
     ];
 
     protected function casts(): array
@@ -37,6 +39,7 @@ class Payment extends Model
             'tanggal_selesai' => 'date',
             'total_hari'      => 'integer',
             'jumlah'          => 'decimal:2',
+            'dikembalikan_pada' => 'datetime',
         ];
     }
 
@@ -77,5 +80,26 @@ class Payment extends Model
     public function isSukses(): bool
     {
         return $this->status === self::STATUS_SUCCESS;
+    }
+
+        /** "BANK_TRANSFER BCA" → "Virtual Account BCA", "QR_CODE QRIS" → "QRIS". */
+    public function getMetodeLabelAttribute(): ?string
+    {
+        if (! $this->metode_pembayaran) {
+            return null;
+        }
+
+        $bagian = preg_split('/\s+/', trim($this->metode_pembayaran), 2);
+        $metode = $bagian[0] ?? '';
+        $kanal  = $bagian[1] ?? '';
+
+        return match ($metode) {
+            'BANK_TRANSFER' => trim('Virtual Account ' . $kanal),
+            'QR_CODE'       => 'QRIS',
+            'EWALLET'       => trim('E-Wallet ' . $kanal),
+            'RETAIL_OUTLET' => trim('Gerai ritel ' . $kanal),
+            'CREDIT_CARD'   => 'Kartu kredit',
+            default         => trim(str_replace('_', ' ', $metode) . ' ' . $kanal),
+        };
     }
 }

@@ -16,7 +16,6 @@ class Admin extends Authenticatable
 
     protected $fillable = [
         'username',
-        'email',
         'password',
         'token',
     ];
@@ -38,19 +37,13 @@ class Admin extends Authenticatable
     | Relasi notifikasi (memakai tabel `notifikasi` dengan kolom berbahasa Indonesia)
     |--------------------------------------------------------------------------
     */
+public function notifications()
+{
+    return $this->morphMany(Notifikasi::class, 'notifiable')->latest();
+}
 
-    public function notifications()
-    {
-        return $this->morphMany(Notifikasi::class, 'notifiable')->latest();
-    }
-
-    public function readNotifications()
-    {
-        return $this->notifications()->whereNotNull('dibaca_pada');
-    }
-
-    public function unreadNotifications()
-    {
-        return $this->notifications()->whereNull('dibaca_pada');
-    }
+public function unreadNotifications()
+{
+    return $this->notifications()->whereNull('dibaca_pada');
+}
 }

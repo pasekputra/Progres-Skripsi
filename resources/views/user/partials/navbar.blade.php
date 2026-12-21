@@ -1,16 +1,15 @@
 @php
     // Menu navbar. 'aktif' = pola nama route agar menu ikut menyala di halaman turunannya.
-    // Jika nama route Anda berbeda, ubah di sini saja.
     $menu = [
-        ['label' => 'Beranda', 'route' => 'beranda', 'aktif' => 'beranda'],
-['label' => 'Motor', 'route' => 'user.motor', 'aktif' => 'user.motor*'],
-        ['label' => 'Tentang', 'route' => 'tentang', 'aktif' => 'tentang'],
-        ['label' => 'Kontak',  'route' => 'kontak',  'aktif' => 'kontak'],
+        ['label' => 'Beranda', 'route' => 'beranda',    'aktif' => 'beranda'],
+        ['label' => 'Motor',   'route' => 'user.motor', 'aktif' => 'user.motor*'],
+        ['label' => 'Tentang', 'route' => 'tentang',    'aktif' => 'tentang'],
+        ['label' => 'Kontak',  'route' => 'kontak',     'aktif' => 'kontak'],
     ];
 @endphp
 
 <header class="sticky top-0 z-50 border-b border-line bg-white">
-    <x-user.container class="grid h-20 grid-cols-[auto_1fr] items-center lg:grid-cols-[1fr_auto_1fr]">
+    <x-user.container class="grid h-16 grid-cols-[auto_1fr] items-center sm:h-20 lg:grid-cols-[1fr_auto_1fr]">
 
         {{-- Logo --}}
         @include('user.partials.brand')
@@ -27,18 +26,18 @@
         </nav>
 
         {{-- Aksi kanan --}}
-        <div class="flex items-center justify-end gap-3.5">
+        <div class="flex items-center justify-end gap-3 sm:gap-3.5">
             @auth
                 @php
-                    $nama     = Auth::user()->nama;
-                    $kata     = collect(explode(' ', trim($nama)))->filter();
-                    $inisial  = $kata->take(2)->map(fn ($k) => mb_strtoupper(mb_substr($k, 0, 1)))->implode('');
-                    $namaDepan = $kata->take(2)->implode(' ');
+                    $nama       = Auth::user()->nama;
+                    $kata       = collect(explode(' ', trim($nama)))->filter();
+                    $inisial    = $kata->take(2)->map(fn ($k) => mb_strtoupper(mb_substr($k, 0, 1)))->implode('');
+                    $namaDepan  = $kata->take(2)->implode(' ');
                     $notifCount = Auth::user()->unreadNotifications()->count();
                 @endphp
 
                 {{-- Notifikasi --}}
-                <a href="#" aria-label="Notifikasi"
+                <a href="{{ route('user.notifikasi') }}" aria-label="Notifikasi"
                    class="relative inline-flex size-[42px] items-center justify-center rounded-full border border-line bg-white text-brand-dark transition hover:border-brand">
                     <i data-lucide="bell" class="size-[18px]"></i>
                     @if ($notifCount > 0)
@@ -46,10 +45,10 @@
                     @endif
                 </a>
 
-                {{-- Profil --}}
-                <div class="relative">
+                {{-- Profil (semua tautan akun ada di dropdown ini, juga di mobile) --}}
+                <div class="relative" id="userMenuWrap">
                     <button type="button" id="userMenuBtn" aria-expanded="false" aria-haspopup="true"
-                            class="flex items-center gap-2.5 text-ink">
+                            class="flex items-center gap-2.5 rounded-full text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
                         <span class="flex size-10 items-center justify-center rounded-full bg-peach text-[13px] font-bold text-brand-dark">{{ $inisial }}</span>
                         <span class="hidden flex-col text-left leading-tight lg:flex">
                             <small class="text-[11px] text-muted">Halo,</small>
@@ -59,31 +58,53 @@
                     </button>
 
                     <div id="userMenu"
-                         class="absolute right-0 top-[calc(100%+12px)] hidden min-w-[210px] rounded-[14px] border border-line bg-white p-2 shadow-card">
-                        <a href="#" class="block w-full rounded-lg px-3 py-2.5 text-left text-sm hover:bg-cream">Riwayat Pembayaran</a>
-                        <a href="#" class="block w-full rounded-lg px-3 py-2.5 text-left text-sm hover:bg-cream">Edit Profil</a>
-                        <a href="#" class="block w-full rounded-lg px-3 py-2.5 text-left text-sm hover:bg-cream">Ubah Password</a>
-                        <form method="POST" action="{{ Route::has('logout') ? route('logout') : '#' }}"
-                              class="mt-1.5 border-t border-line pt-1.5">
+                         class="absolute right-0 top-[calc(100%+12px)] hidden w-[240px] max-w-[calc(100vw-2rem)] rounded-[14px] border border-line bg-white p-2 shadow-card">
+
+                        {{-- Identitas: di HP nama tidak tampil di header, jadi ditampilkan di sini --}}
+                        <div class="mb-1.5 border-b border-line px-3 pb-3 pt-2 lg:hidden">
+                            <p class="truncate text-sm font-semibold">{{ $nama }}</p>
+                            <p class="truncate text-xs text-muted">{{ Auth::user()->email }}</p>
+                        </div>
+
+                        <a href="{{ route('sewa.riwayat') }}" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-cream">
+                            <i data-lucide="receipt" class="size-4 text-brand-dark"></i> Riwayat Pembayaran
+                        </a>
+                        <a href="{{ route('user.profil.edit') }}" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-cream">
+                            <i data-lucide="user" class="size-4 text-brand-dark"></i> Edit Profil
+                        </a>
+                        <a href="{{ route('user.profil.edit') }}#ubah-password" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm hover:bg-cream">
+                            <i data-lucide="lock" class="size-4 text-brand-dark"></i> Ubah Password
+                        </a>
+
+                        <form method="POST" action="{{ route('user.auth.logout') }}" class="mt-1.5 border-t border-line pt-1.5">
                             @csrf
-                            <button type="submit" class="block w-full rounded-lg px-3 py-2.5 text-left text-sm hover:bg-cream">Keluar</button>
+                            <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-red-600 hover:bg-red-50">
+                                <i data-lucide="log-out" class="size-4"></i> Keluar
+                            </button>
                         </form>
                     </div>
                 </div>
             @else
-                <x-user.button :href="Route::has('user.auth.login') ? route('user.auth.login') : '#'" variant="outline" size="sm" class="hidden lg:inline-flex">Masuk</x-user.button>
-                <x-user.button :href="Route::has('user.auth.register') ? route('user.auth.register') : '#'" size="sm" class="hidden lg:inline-flex">Daftar</x-user.button>
+                {{-- Tamu: tombol hanya tampil di desktop (>= lg), di mobile lewat menu burger.
+                     Disembunyikan lewat div pembungkus, bukan lewat class di tombol, karena class
+                     bawaan x-user.button (inline-flex) bisa menimpa "hidden". --}}
+                <div class="hidden items-center gap-3.5 lg:flex">
+                    <x-user.button :href="route('user.auth.login')" variant="outline" size="sm">Login</x-user.button>
+                    <x-user.button :href="route('user.auth.register')" size="sm">Registrasi</x-user.button>
+                </div>
             @endauth
 
             <button type="button" id="burgerBtn" aria-label="Buka menu" aria-expanded="false"
-                    class="inline-flex size-[42px] items-center justify-center rounded-[10px] border border-line bg-white lg:hidden">
+                    class="inline-flex size-[42px] items-center justify-center rounded-[10px] border border-line bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:hidden">
                 <i data-lucide="menu" class="size-[18px]"></i>
             </button>
         </div>
     </x-user.container>
 
-    {{-- Menu mobile --}}
-    <nav id="mobileNav" aria-label="Menu mobile" class="hidden border-t border-line bg-white px-6 pb-5 pt-2 lg:hidden">
+    {{-- Menu mobile: hanya menu halaman. Login/Registrasi hanya untuk tamu. --}}
+    {{-- absolute + top-full: panel menimpa halaman (tidak mendorong konten ke bawah) --}}
+    <nav id="mobileNav" aria-label="Menu mobile"
+         class="absolute inset-x-0 top-full hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-t border-line bg-white px-4 pb-5 pt-2 shadow-[0_16px_32px_rgba(194,87,12,.12)] sm:px-6 lg:hidden">
         @foreach ($menu as $item)
             @php $aktif = request()->routeIs($item['aktif']); @endphp
             <a href="{{ route($item['route']) }}"
@@ -94,8 +115,8 @@
 
         @guest
             <div class="mt-4 flex gap-2.5">
-                <x-user.button :href="Route::has('user.auth.login') ? route('user.auth.login') : '#'" variant="outline" class="flex-1">Masuk</x-user.button>
-                <x-user.button :href="Route::has('user.auth.register') ? route('user.auth.register') : '#'" class="flex-1">Daftar</x-user.button>
+                <x-user.button :href="route('user.auth.login')" variant="outline" class="flex-1">Login</x-user.button>
+                <x-user.button :href="route('user.auth.register')" class="flex-1">Registrasi</x-user.button>
             </div>
         @endguest
     </nav>

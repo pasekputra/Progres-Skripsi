@@ -17,14 +17,14 @@ class User extends Authenticatable
     protected $fillable = [
         'nama',
         'email',
-        'kata_sandi',
+        'password',
         'whatsapp',
         'alamat',
         'email_diberikan_pada',
     ];
 
     protected $hidden = [
-        'kata_sandi',
+        'password',
         'remember_token',
     ];
 
@@ -32,7 +32,7 @@ class User extends Authenticatable
     {
         return [
             'email_diberikan_pada' => 'datetime',
-            'kata_sandi'           => 'hashed', // otomatis di-hash saat disimpan
+            'password'           => 'hashed', // otomatis di-hash saat disimpan
         ];
     }
 
@@ -41,7 +41,7 @@ class User extends Authenticatable
      */
     public function getAuthPassword()
     {
-        return $this->kata_sandi;
+        return $this->password;
     }
 
     /*

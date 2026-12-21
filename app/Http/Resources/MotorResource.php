@@ -16,6 +16,7 @@ class MotorResource extends JsonResource
         return [
             'id'             => $this->id,
             'nama'           => $this->nama,
+            'plat_nomor'   => $this->plat_nomor,
             'merk'           => $this->merk,
             'tahun_produksi' => $this->tahun_produksi,
             'harga_per_hari' => (float) $this->harga_per_hari,

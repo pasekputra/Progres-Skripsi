@@ -18,6 +18,11 @@ return [
         'key' => env('POSTMARK_API_KEY'),
     ],
 
+      'xendit' => [
+        'secret_key'    => env('XENDIT_SECRET_KEY'),
+        'webhook_token' => env('XENDIT_WEBHOOK_TOKEN'),
+    ],
+    
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],

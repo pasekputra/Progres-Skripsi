@@ -13,16 +13,11 @@ return [
         'maps'            => 'https://maps.app.goo.gl/tbGvf156tCnhq5E76',
         'telepon'         => '087860175882',
         'email'           => 'putriayurentbike@gmail.com',
-        'jam_operasional' => 'Senin – Minggu, 07.00 – 21.00 WIB',
+        'jam_operasional' => 'Senin – Minggu, 07.00 – 21.00 WITA',
         'jam_buka'        => 7,
         'jam_tutup'       => 21,
         'whatsapp'        => '6287860175882',
     ],
 
-    'sosmed' => [
-        'instagram' => 'https://instagram.com/putriayurent',
-        'facebook'  => 'https://facebook.com/putriayurent',
-        'twitter'   => 'https://twitter.com/putriayurent',
-        'tiktok'    => 'https://tiktok.com/@putriayurent',
-    ],
+
 ];

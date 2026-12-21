@@ -2,7 +2,7 @@
 
 @section('title', 'Daftar | ' . config('rental.nama'))
 
-{{-- Panel kiri --}}
+{{-- Panel kiri (tampil di layar >= lg) --}}
 @section('panel')
     @php
         $langkah = [
@@ -31,41 +31,35 @@
 
 {{-- Form --}}
 @section('content')
-    @php
-        // Sementara route POST belum ada, form hanya tampilan (tidak dikirim).
-        // Setelah route 'register.proses' dibuat, bagian ini otomatis aktif.
-        $aksi = Route::has('register.proses') ? route('register.proses') : '#';
-    @endphp
-
-    <div class="mb-7">
+    <div class="mb-6 sm:mb-7">
         <p class="mb-2 text-[11px] font-bold uppercase tracking-[.16em] text-brand-dark">Daftar</p>
-        <h1 class="mb-1 text-[28px] font-normal leading-[1.2] tracking-[-.02em]">Buat akun baru</h1>
+        <h1 class="mb-1 text-2xl font-normal leading-[1.2] tracking-[-.02em] sm:text-[28px]">Buat akun baru</h1>
         <p class="text-sm text-muted">Lengkapi data berikut untuk mulai memesan motor.</p>
     </div>
 
-    <form method="POST" action="{{ $aksi }}" class="space-y-5"
-          @if ($aksi === '#') onsubmit="event.preventDefault(); alert('Tampilan saja: proses pendaftaran belum dibuat.');" @endif>
+    <form method="POST" action="{{ route('user.auth.register.proses') }}" class="space-y-5">
         @csrf
 
         <x-user.input label="Nama lengkap" name="nama" placeholder="Nama sesuai identitas" autocomplete="name" />
-        <x-user.input label="Email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" />
-        <x-user.input label="Nomor WhatsApp" name="whatsapp" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel"
+        <x-user.input label="Email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" />
+        <x-user.input label="Nomor WhatsApp" name="whatsapp" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel"
                       hint="Dipakai untuk menghubungi kamu terkait pesanan." />
         <x-user.input label="Alamat" name="alamat" type="textarea" placeholder="Alamat tempat tinggal" autocomplete="street-address" />
 
+        {{-- Satu kolom di HP, dua kolom mulai layar sm. Ikon mata ditangani komponen x-user.input --}}
         <div class="grid gap-5 sm:grid-cols-2">
             <x-user.input label="Kata sandi" name="password" type="password" placeholder="Minimal 8 karakter" autocomplete="new-password" />
             <x-user.input label="Ulangi kata sandi" name="password_confirmation" type="password" placeholder="Ketik ulang" autocomplete="new-password" />
         </div>
 
         <button type="submit"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-ink shadow-[0_6px_16px_rgba(245,130,32,.28)] transition hover:bg-brand-hover">
-            Daftar <i data-lucide="arrow-right" class="size-[18px]"></i>
+                class="inline-flex w-full items-center cursor-pointer justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-ink shadow-[0_6px_16px_rgba(245,130,32,.28)] transition hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+            Registrasi <i data-lucide="arrow-right" class="size-[18px]"></i>
         </button>
     </form>
 
-    <p class="mt-7 text-center text-sm text-muted">
+    <p class="mt-6 text-center text-sm text-muted sm:mt-7">
         Sudah punya akun?
-        <a href="{{ Route::has('login') ? route('login') : '#' }}" class="font-semibold text-brand-dark hover:text-brand">Masuk</a>
+        <a href="{{ route('user.auth.login') }}" class="font-semibold text-brand-dark hover:text-brand">Login</a>
     </p>
 @endsection

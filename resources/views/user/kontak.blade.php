@@ -6,7 +6,7 @@
 
 @php
     $kontak = $data['kontak'];
-    $sosmed = $data['sosmed'];
+
 
     // Status buka/tutup. Bali memakai WITA (Asia/Makassar).
     $jamSekarang = now('Asia/Makassar')->hour;
@@ -79,8 +79,17 @@
                     </x-user.button>
                 </div>
 
+                {{-- Foto lokasi --}}
+                <figure class="mt-6 aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-peach shadow-card">
+                    <img src="{{ asset('images/armada-putri-ayu-1.png') }}"
+                         alt="Area parkir dan armada Putri Ayu Rent Bike di Tabanan"
+                         width="1600" height="900" loading="lazy"
+                         class="size-full object-cover"
+                         onerror="this.style.display='none'">
+                </figure>
+
                 {{-- Sosial media --}}
-                <div class="mt-8">
+                {{-- <div class="mt-8">
                     <p class="mb-3 text-[11px] font-bold uppercase tracking-[.16em] text-brand-dark">Ikuti kami</p>
                     <div class="flex flex-wrap gap-2.5">
                         @foreach (['instagram' => 'Instagram', 'facebook' => 'Facebook', 'twitter' => 'Twitter', 'tiktok' => 'TikTok'] as $kunci => $nama)
@@ -92,7 +101,7 @@
                             @endif
                         @endforeach
                     </div>
-                </div>
+                </div> --}}
             </div>
 
             {{-- Kolom kanan: peta --}}
@@ -107,47 +116,7 @@
         </x-user.container>
     </section>
 
-    {{-- ===================== PESAN LEWAT WHATSAPP ===================== --}}
-    <section class="relative z-[1] bg-peach-soft py-16 sm:py-20">
-        <x-user.container class="max-w-[760px]">
-            <div class="mb-8 text-center">
-                <p class="mb-2 text-[11px] font-bold uppercase tracking-[.16em] text-brand-dark">Tulis pesan</p>
-                <h2 class="mb-2 text-[clamp(26px,3.2vw,34px)] font-normal leading-[1.2] tracking-[-.02em]">Kirim pesan lewat WhatsApp</h2>
-                <p class="text-[15px] text-muted">Isi nama dan pesanmu, lalu kami arahkan ke WhatsApp dengan pesan yang sudah siap.</p>
-            </div>
 
-            <form id="formWa" class="space-y-4 rounded-[24px] border border-[#F9DCC0] bg-white p-6 shadow-card sm:p-8">
-                <div>
-                    <label for="waNama" class="mb-1.5 block text-[13px] font-semibold">Nama</label>
-                    <input id="waNama" type="text" required maxlength="60" placeholder="Nama lengkapmu" class="{{ $inputKelas }}">
-                </div>
-                <div>
-                    <label for="waPesan" class="mb-1.5 block text-[13px] font-semibold">Pesan</label>
-                    <textarea id="waPesan" rows="4" required maxlength="500"
-                              placeholder="Contoh: Apakah Honda Scoopy tersedia tanggal 20–23 Oktober?"
-                              class="{{ $inputKelas }} resize-y"></textarea>
-                </div>
-                <button type="submit"
-                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-ink shadow-[0_6px_16px_rgba(245,130,32,.28)] transition hover:bg-brand-hover">
-                    <i data-lucide="send" class="size-[18px]"></i> Kirim ke WhatsApp
-                </button>
-            </form>
-        </x-user.container>
-    </section>
 </div>
 
 @endsection
-
-@push('scripts')
-<script>
-    document.getElementById('formWa')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nama  = document.getElementById('waNama').value.trim();
-        const pesan = document.getElementById('waPesan').value.trim();
-        if (!nama || !pesan) return;
-
-        const teks = `Halo ${@json(config('rental.nama'))}, saya ${nama}.\n\n${pesan}`;
-        window.open('https://wa.me/{{ $kontak['whatsapp'] }}?text=' + encodeURIComponent(teks), '_blank', 'noopener');
-    });
-</script>
-@endpush

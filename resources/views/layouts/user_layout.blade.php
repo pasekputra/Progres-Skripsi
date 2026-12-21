@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', config('rental.nama'))</title>
+    @include('user.partials.favicon')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,35 +23,51 @@
 
     @include('user.partials.footer')
 
-    {{-- Ikon Lucide (versi dikunci agar tampilan stabil) --}}
-    <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+    {{-- Ikon Lucide dirender oleh resources/js/app.js (tanpa CDN) --}}
+
+    {{-- Dropdown profil & menu mobile (satu-satunya tempat skrip ini) --}}
     <script>
-        lucide.createIcons();
+        (function () {
+            // Dropdown profil
+            const userBtn  = document.getElementById('userMenuBtn');
+            const userMenu = document.getElementById('userMenu');
+            const userWrap = document.getElementById('userMenuWrap');
 
-        // Dropdown profil
-        const userBtn  = document.getElementById('userMenuBtn');
-        const userMenu = document.getElementById('userMenu');
-        if (userBtn && userMenu) {
-            userBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const tersembunyi = userMenu.classList.toggle('hidden');
-                userBtn.setAttribute('aria-expanded', String(!tersembunyi));
-            });
-            document.addEventListener('click', () => {
-                userMenu.classList.add('hidden');
-                userBtn.setAttribute('aria-expanded', 'false');
-            });
-        }
+            function aturProfil(buka) {
+                userMenu.classList.toggle('hidden', !buka);
+                userBtn.setAttribute('aria-expanded', String(buka));
+            }
 
-        // Menu mobile
-        const burger    = document.getElementById('burgerBtn');
-        const mobileNav = document.getElementById('mobileNav');
-        if (burger && mobileNav) {
-            burger.addEventListener('click', () => {
-                const tersembunyi = mobileNav.classList.toggle('hidden');
-                burger.setAttribute('aria-expanded', String(!tersembunyi));
-            });
-        }
+            if (userBtn && userMenu && userWrap) {
+                userBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    aturProfil(userMenu.classList.contains('hidden'));
+                });
+                document.addEventListener('click', function (e) {
+                    if (!userWrap.contains(e.target)) aturProfil(false);
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') aturProfil(false);
+                });
+            }
+
+            // Menu mobile
+            const burger    = document.getElementById('burgerBtn');
+            const mobileNav = document.getElementById('mobileNav');
+
+            if (burger && mobileNav) {
+                burger.addEventListener('click', function () {
+                    const buka = mobileNav.classList.toggle('hidden') === false;
+                    burger.setAttribute('aria-expanded', String(buka));
+                });
+                window.addEventListener('resize', function () {
+                    if (window.innerWidth >= 1024) {
+                        mobileNav.classList.add('hidden');
+                        burger.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        })();
     </script>
     @stack('scripts')
 </body>

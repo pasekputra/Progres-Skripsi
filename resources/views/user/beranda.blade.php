@@ -10,8 +10,8 @@
     $langkah = [
         ['no' => '01', 'icon' => 'search',        'judul' => 'Pilih Motor',   'isi' => 'Temukan motor yang sesuai gaya perjalananmu.'],
         ['no' => '02', 'icon' => 'calendar-days', 'judul' => 'Pilih Tanggal', 'isi' => 'Tentukan tanggal mulai dan selesai sewa.'],
-        ['no' => '03', 'icon' => 'calendar-days', 'judul' => 'Login', 'isi' => 'Buat akun atau login untuk memudahkan proses sewa.'],
-        ['no' => '04', 'icon' => 'credit-card',   'judul' => 'Bayar Online',  'isi' => 'Pembayaran aman dengan berbagai pilihan.'],
+        ['no' => '03', 'icon' => 'log-in',        'judul' => 'Login',         'isi' => 'Buat akun atau login untuk memudahkan proses sewa.'],
+        ['no' => '04', 'icon' => 'credit-card',   'judul' => 'Bayar Online',  'isi' => 'Bayar aman lewat Virtual Account atau QRIS.'],
         ['no' => '05', 'icon' => 'key',           'judul' => 'Ambil Motor',   'isi' => 'Ambil di lokasi atau hubungi kami untuk diantar.'],
     ];
 
@@ -32,11 +32,7 @@
 
         <div>
             <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-3.5 text-xs font-semibold">
-                <span class="flex h-6 overflow-hidden rounded-full">
-                    <i class="block h-6 w-[18px] bg-leaf"></i>
-                    <i class="block h-6 w-[18px] bg-[#E8A870]"></i>
-                    <i class="block h-6 w-[18px] bg-[#A9805F]"></i>
-                </span>
+
                 <i data-lucide="map-pin" class="size-3.5 text-brand"></i>
                 <span>Rental motor di Tabanan, Bali</span>
             </div>
@@ -81,8 +77,12 @@
             <span class="absolute bottom-0 left-[18%] z-0 size-[100px] rounded-full bg-[#D6E8D0]"></span>
 
             <div class="relative z-[1] aspect-[4/4.4] rotate-[1deg] overflow-hidden rounded-[200px_200px_28px_28px] border-8 border-white bg-peach shadow-[0_24px_48px_rgba(194,87,12,.14)]">
-                <img src="{{ asset('images/logo.png') }}" alt="Suasana jalan di Bali dengan motor sewaan"
-                     class="size-full object-cover" onerror="this.style.display='none'">
+                {{-- Foto armada asli. object-position menggeser potongan agar motor dan papan nama tetap terlihat --}}
+                <img src="{{ asset('images/armada-putri-ayu-2.png') }}"
+                     alt="Armada sepeda motor Putri Ayu Rent Bike di Tabanan"
+                     width="1600" height="900" fetchpriority="high"
+                     class="size-full object-cover" style="object-position: 40% 50%;"
+                     onerror="this.style.display='none'">
             </div>
 
             <div class="absolute left-0 top-[18%] z-[2] flex items-center gap-3 rounded-[14px] bg-white px-[18px] py-3 shadow-[0_12px_28px_rgba(0,0,0,.1)] sm:-left-2">
@@ -123,7 +123,7 @@
             @forelse ($motors as $m)
                 <article class="overflow-hidden rounded-[20px] border border-line bg-white shadow-card transition hover:-translate-y-[3px] hover:shadow-[0_14px_32px_rgba(194,87,12,.14)]">
                     <div class="relative h-[236px] bg-[#F3E6D8]">
-                        <img src="{{ $m->gambar ? asset('storage/motor/' . $m->gambar) : $placeholder }}"
+                        <img src="{{ $m->gambar ? asset('storage/' . $m->gambar) : $placeholder }}"
                              alt="{{ $m->merk }} {{ $m->nama }}" loading="lazy"
                              class="size-full object-cover"
                              onerror="this.onerror=null;this.src='{{ $placeholder }}'">
@@ -142,7 +142,7 @@
                     <div class="px-5 pb-5 pt-[18px]">
                         <div class="mb-1.5 flex items-center justify-between">
                             <span class="text-[11px] font-bold uppercase tracking-[.12em] text-brand-dark">{{ $m->merk }}</span>
-                            <span class="rounded-lg bg-peach-soft px-2.5 py-1 text-[11px] font-semibold text-brand-dark">{{ $m->year }}</span>
+                            <span class="rounded-lg bg-peach-soft px-2.5 py-1 text-[11px] font-semibold text-brand-dark">{{ $m->tahun_produksi }}</span>
                         </div>
                         <h3 class="mb-1 text-xl font-medium tracking-[-.01em]">{{ $m->nama }}</h3>
                         <p class="text-xs text-muted">{{ $m->kategori->nama ?? '-' }}</p>
@@ -169,7 +169,7 @@
         <div class="mb-10 text-center">
             <p class="mb-2 text-[11px] font-bold uppercase tracking-[.16em] text-brand-dark">Mudah &amp; cepat</p>
             <h2 class="mb-2 text-[clamp(28px,3.4vw,38px)] font-normal leading-[1.2] tracking-[-.02em]">Cara Menyewa</h2>
-            <p class="text-[15px] text-muted">Hanya empat langkah sederhana, motormu siap menemani perjalanan.</p>
+            <p class="text-[15px] text-muted">Hanya lima langkah sederhana, motormu siap menemani perjalanan.</p>
         </div>
 
         <ol class="isolate flex flex-wrap items-start justify-center gap-x-2 gap-y-7 sm:flex-nowrap">

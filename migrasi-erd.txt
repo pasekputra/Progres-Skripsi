@@ -1,0 +1,10 @@
+
+Set Up 2FA via Authenticator App
+"MN5WKUKQGFQTQUB4PJSEYXKHJRFUSLC6"
+
+	Secret API Key
+"xnd_development_Vl5TCgDuvBFMXF54KRNpSVecJamh4Tobm3tyjTc3MtbQAH8n1s30FkW6IjD7ME"
+
+
+webhook
+"hYqopzavRkFpnEddcnz4WXsexQDHOJwovGOE1qEEuUrb85Bo"

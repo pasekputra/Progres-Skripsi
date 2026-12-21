@@ -2,7 +2,7 @@
 
 @section('title', 'Masuk | ' . config('rental.nama'))
 
-{{-- Panel kiri --}}
+{{-- Panel kiri (tampil di layar >= lg) --}}
 @section('panel')
     @php
         $manfaat = [
@@ -33,15 +33,9 @@
 
 {{-- Form --}}
 @section('content')
-    @php
-        // Sementara route POST belum ada, form hanya tampilan (tidak dikirim).
-        // Setelah route 'login.proses' dibuat, bagian ini otomatis aktif.
-        $aksi = Route::has('login.proses') ? route('login.proses') : '#';
-    @endphp
-
-    <div class="mb-7">
+    <div class="mb-6 sm:mb-7">
         <p class="mb-2 text-[11px] font-bold uppercase tracking-[.16em] text-brand-dark">Masuk</p>
-        <h1 class="mb-1 text-[28px] font-normal leading-[1.2] tracking-[-.02em]">Masuk ke akunmu</h1>
+        <h1 class="mb-1 text-2xl font-normal leading-[1.2] tracking-[-.02em] sm:text-[28px]">Masuk ke akunmu</h1>
         <p class="text-sm text-muted">Masuk untuk memesan motor dan melihat riwayat sewamu.</p>
     </div>
 
@@ -49,27 +43,32 @@
         <div class="mb-5 rounded-xl border border-leaf-tint bg-leaf-tint px-4 py-3 text-sm text-leaf">{{ session('status') }}</div>
     @endif
 
-    <form method="POST" action="{{ $aksi }}" class="space-y-5"
-          @if ($aksi === '#') onsubmit="event.preventDefault(); alert('Tampilan saja: proses login belum dibuat.');" @endif>
+    @if (session('sukses'))
+        <div class="mb-5 rounded-xl border border-leaf-tint bg-leaf-tint px-4 py-3 text-sm text-leaf">{{ session('sukses') }}</div>
+    @endif
+
+    <form method="POST" action="{{ route('user.auth.login.proses') }}" class="space-y-5">
         @csrf
 
-        <x-user.input label="Email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" />
+        <x-user.input label="Email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" />
+
+        {{-- Ikon mata (tampil/sembunyikan sandi) sudah ditangani komponen x-user.input --}}
         <x-user.input label="Kata sandi" name="password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" />
 
-        <label class="flex items-center gap-2.5 text-sm text-muted">
-            <input type="checkbox" name="remember" class="size-4 rounded border-line accent-brand">
+        <label class="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-sm text-muted">
+            <input type="checkbox" name="remember" class="size-[18px] rounded border-line accent-brand">
             Ingat saya di perangkat ini
         </label>
 
         <button type="submit"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-ink shadow-[0_6px_16px_rgba(245,130,32,.28)] transition hover:bg-brand-hover">
-            Masuk <i data-lucide="arrow-right" class="size-[18px]"></i>
+                class="inline-flex w-full items-center cursor-pointer justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-ink shadow-[0_6px_16px_rgba(245,130,32,.28)] transition hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+            Login
         </button>
     </form>
 
-    <p class="mt-7 text-center text-sm text-muted">
+    <p class="mt-6 text-center text-sm text-muted sm:mt-7">
         Belum punya akun?
-        <a href="{{ Route::has('register') ? route('user.auth.register') : '#' }}" class="font-semibold text-brand-dark hover:text-brand">Daftar sekarang</a>
+        <a href="{{ route('user.auth.register') }}" class="font-semibold text-brand-dark hover:text-brand">Daftar sekarang</a>
     </p>
     <p class="mt-2 text-center text-sm text-muted">
         atau <a href="{{ route('user.motor') }}" class="font-semibold text-brand-dark hover:text-brand">lihat daftar motor dulu</a>

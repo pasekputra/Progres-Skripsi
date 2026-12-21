@@ -15,14 +15,15 @@ class Motor extends Model
     protected $table = 'motor';
 
     protected $fillable = [
-        'kategori_id',
-        'nama',
-        'merk',
-        'tahun_produksi',
-        'harga_per_hari',
-        'gambar',
-        'deskripsi',
-        'status',
+    'kategori_id',
+    'nama',
+    'plat_nomor',
+    'merk',
+    'tahun_produksi',
+    'harga_per_hari',
+    'gambar',
+    'deskripsi',
+    'status',
     ];
 
     protected function casts(): array

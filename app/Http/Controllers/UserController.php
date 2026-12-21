@@ -102,16 +102,15 @@ class UserController extends Controller
         // Hanya data statis yang tidak berubah (angka, URL, dll)
         $data = [
             'stats' => [
-                'motor'     => 50,
-                'mobil'     => 30,
-                'pelanggan' => 500,
-                'pengalaman' => now()->year - 2020,
+                'motor'     => 30, 
+                'pelanggan' => 100,
+                'pengalaman' => now()->year - 2022,
             ],
 
             'kontak' => [
                 'alamat'          => 'Br. Tohjiwa, Nyambu, Kediri, Tabanan, Bali',
                 'maps'            => 'https://maps.app.goo.gl/tbGvf156tCnhq5E76',
-                'telepon'         => '087810179370',
+                'telepon'         => '+62 818-0205-4865',
                 'email'           => 'putriayurentbike@gmail.com',
                 'jam_operasional' => 'Senin – Minggu, 07.00 – 21.00 WIB',
                 'jam_buka'        => 7,
@@ -131,7 +130,7 @@ class UserController extends Controller
             'kontak' => [
                 'alamat' => 'Br. Tohjiwa, Nyambu, Kediri, Tabanan, Bali',
                 'maps' => 'https://maps.app.goo.gl/tbGvf156tCnhq5E76',
-                'telepon' => '087810179370',
+                'telepon' => '+62 818-0205-4865',
                 'email' => 'putriayurentbike@gmail.com',
                 'jam_operasional' => 'Senin – Minggu, 07.00 – 21.00 WIB',
                 'jam_buka' => 7,

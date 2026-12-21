@@ -12,16 +12,7 @@
                 <p class="mb-[18px] mt-3.5 max-w-[300px] text-[13px] text-muted">
                     Teman perjalanan terpercaya untuk menjelajahi Bali dengan aman, nyaman, dan tanpa ribet.
                 </p>
-                <div class="flex gap-2.5">
-                    <a href="{{ $sosmed['instagram'] }}" target="_blank" rel="noopener" aria-label="Instagram"
-                       class="inline-flex size-[42px] items-center justify-center rounded-full border border-line bg-white text-brand-dark transition hover:border-brand">
-                        <i data-lucide="instagram" class="size-[18px]"></i>
-                    </a>
-                    <a href="https://wa.me/{{ $kontak['whatsapp'] }}" target="_blank" rel="noopener" aria-label="WhatsApp"
-                       class="inline-flex size-[42px] items-center justify-center rounded-full border border-line bg-white text-brand-dark transition hover:border-brand">
-                        <i data-lucide="message-circle" class="size-[18px]"></i>
-                    </a>
-                </div>
+              
             </div>
 
             <div>

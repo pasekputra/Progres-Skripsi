@@ -19,7 +19,12 @@
     ]));
 
     $adaFilter  = $search !== '' || $kategoriId;
-    $inputKelas = 'w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30';
+
+    // text-base di HP (16px) agar iOS tidak zoom saat fokus, text-sm mulai layar sm
+    $inputKelas = 'w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/30 sm:text-sm';
+
+    // Chip kategori (hanya tampil mulai layar sm)
+    $chip = 'whitespace-nowrap rounded-full border px-4 py-2 text-[13px] font-medium transition';
 @endphp
 
 <div class="relative overflow-hidden bg-cream">
@@ -28,25 +33,18 @@
     <span class="pointer-events-none absolute -top-[70px] left-[8%] z-0 size-[130px] rounded-full border-[25px] border-peach"></span>
 
     {{-- ===================== HEADER ===================== --}}
-    <section class="relative z-[1] border-b border-line bg-peach-soft px-6 py-12 text-center sm:py-16">
-        {{-- <p class="mb-3 text-[11px] font-bold uppercase tracking-[.16em] text-brand-dark">user.motor</p> --}}
-        <h1 class="mb-3 text-[clamp(30px,4vw,44px)] font-normal leading-[1.2] tracking-[-.02em]">Pilih motor untuk perjalananmu</h1>
+    <section class="relative z-[1] border-b border-line bg-peach-soft px-4 py-10 text-center sm:px-6 sm:py-16">
+        <h1 class="mb-3 text-[clamp(28px,4vw,44px)] font-normal leading-[1.2] tracking-[-.02em]">Pilih motor untuk perjalananmu</h1>
         <p class="mx-auto max-w-[560px] text-sm text-muted">Cari berdasarkan nama atau merk, lalu urutkan sesuai kebutuhanmu.</p>
     </section>
 
-    <section class="relative z-[1] pb-16 pt-10 sm:pb-24">
+    <section class="relative z-[1] pb-14 pt-8 sm:pb-24 sm:pt-10">
         <x-user.container>
 
-
-
-            {{-- <h1>
-Putri Ayu Rent Bike
-
-            </h1> --}}
-
             {{-- ===================== PENCARIAN & FILTER ===================== --}}
+            {{-- HP: 1 kolom (cari, urutan, tombol) · sm: cari 1 baris penuh lalu urutan + tombol · lg: satu baris --}}
             <form method="GET" action="{{ route('user.motor') }}"
-                  class="grid gap-3 rounded-[20px] border border-line bg-white p-4 shadow-card sm:grid-cols-[1fr_auto] lg:grid-cols-[1fr_210px_auto]">
+                  class="grid gap-3 rounded-[18px] border border-line bg-white p-3 shadow-card sm:rounded-[20px] sm:p-4 sm:grid-cols-[1fr_auto] lg:grid-cols-[1fr_210px_auto]">
                 @if ($kategoriId)
                     <input type="hidden" name="kategori" value="{{ $kategoriId }}">
                 @endif
@@ -64,21 +62,21 @@ Putri Ayu Rent Bike
                 </select>
 
                 <button type="submit"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-ink shadow-[0_6px_16px_rgba(245,130,32,.28)] transition hover:bg-brand-hover">
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-ink shadow-[0_6px_16px_rgba(245,130,32,.28)] transition hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto">
                     <i data-lucide="search" class="size-[18px]"></i> Cari
                 </button>
             </form>
 
-            {{-- Kategori --}}
+            {{-- Kategori: disembunyikan di HP (< sm), tampil membungkus mulai layar sm --}}
             @if ($daftarKategori->isNotEmpty())
-                <div class="mt-5 flex flex-wrap gap-2.5">
+                <div class="mt-5 hidden gap-2.5 sm:flex sm:flex-wrap">
                     <a href="{{ $linkKategori() }}"
-                       class="rounded-full border px-4 py-2 text-[13px] font-medium transition {{ $kategoriId ? 'border-line bg-white hover:border-brand' : 'border-brand bg-brand text-ink' }}">
+                       class="{{ $chip }} {{ $kategoriId ? 'border-line bg-white hover:border-brand' : 'border-brand bg-brand text-ink' }}">
                         Semua
                     </a>
                     @foreach ($daftarKategori as $k)
                         <a href="{{ $linkKategori($k->id) }}"
-                           class="rounded-full border px-4 py-2 text-[13px] font-medium transition {{ (string) $kategoriId === (string) $k->id ? 'border-brand bg-brand text-ink' : 'border-line bg-white hover:border-brand' }}">
+                           class="{{ $chip }} {{ (string) $kategoriId === (string) $k->id ? 'border-brand bg-brand text-ink' : 'border-line bg-white hover:border-brand' }}">
                             {{ $k->nama }}
                         </a>
                     @endforeach
@@ -86,7 +84,7 @@ Putri Ayu Rent Bike
             @endif
 
             {{-- Ringkasan hasil --}}
-            <div class="mb-6 mt-8 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
+            <div class="mb-5 mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-sm text-muted sm:mb-6 sm:mt-8">
                 @if ($motors->total() > 0)
                     <p>Menampilkan <strong class="text-ink">{{ $motors->firstItem() }}–{{ $motors->lastItem() }}</strong>
                        dari <strong class="text-ink">{{ $motors->total() }}</strong> motor</p>
@@ -95,7 +93,7 @@ Putri Ayu Rent Bike
                 @endif
 
                 @if ($adaFilter)
-                    <a href="{{ route('user.motor') }}" class="inline-flex items-center gap-1.5 font-semibold text-brand-dark hover:text-brand">
+                    <a href="{{ route('user.motor') }}" class="inline-flex items-center gap-1.5 py-1 font-semibold text-brand-dark hover:text-brand">
                         <i data-lucide="x" class="size-4"></i> Reset filter
                     </a>
                 @endif
@@ -103,23 +101,23 @@ Putri Ayu Rent Bike
 
             {{-- ===================== DAFTAR MOTOR ===================== --}}
             @if ($motors->isNotEmpty())
-                <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                     @foreach ($motors as $motor)
                         <x-user.motor-card :motor="$motor" />
                     @endforeach
                 </div>
 
-                <div class="mt-12">
-                   {{ $motors->links('user.pagination.user') }}
+                <div class="mt-10 sm:mt-12">
+                    {{ $motors->links('user.pagination.user') }}
                 </div>
             @else
-                <div class="rounded-[24px] border border-dashed border-[#F9DCC0] bg-white px-6 py-16 text-center">
+                <div class="rounded-[20px] border border-dashed border-[#F9DCC0] bg-white px-5 py-12 text-center sm:rounded-[24px] sm:px-6 sm:py-16">
                     <span class="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-peach text-brand-dark">
                         <i data-lucide="search-x" class="size-6"></i>
                     </span>
                     <h2 class="mb-1 text-lg font-medium">Motor tidak ditemukan</h2>
                     <p class="mb-6 text-sm text-muted">Coba kata kunci lain atau hapus filter yang sedang dipakai.</p>
-                    <x-user.button :href="route('user.motor')">Lihat Semua Motor</x-user.button>
+                    <x-user.button :href="route('user.motor')" class="w-full sm:w-auto">Lihat Semua Motor</x-user.button>
                 </div>
             @endif
         </x-user.container>
