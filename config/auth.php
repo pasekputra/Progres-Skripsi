@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use App\Models\Pelanggan;
 
 return [
 
@@ -42,9 +42,9 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-        'admin' => [
+        'administrator' => [
             'driver' => 'session',
-            'provider' => 'admins',
+            'provider' => 'administrators',
         ],
     ],
 
@@ -68,12 +68,12 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', User::class),
+            'model' => env('AUTH_MODEL', Pelanggan::class),
         ],
 
-        'admins' => [
+        'administrators' => [
             'driver' => 'eloquent',
-            'model' => App\Models\Admin::class,
+            'model' => App\Models\Administrator::class,
         ],
 
         // 'users' => [

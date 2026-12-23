@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 
 class NotifikasiService
 {
-    /** Buat notifikasi untuk satu penerima (User atau Admin). $kunci mencegah duplikat. */
+    /** Buat notifikasi untuk satu penerima (Pelanggan atau Administrator). $kunci mencegah duplikat. */
     public function kirim(Model $penerima, string $tipe, string $kunci, array $data): Notifikasi
     {
         return Notifikasi::firstOrCreate(

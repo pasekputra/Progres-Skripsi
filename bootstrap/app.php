@@ -15,14 +15,14 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
 
         // Tamu yang membuka halaman wajib login:
-        // area admin -> login admin, selain itu -> login pelanggan
+        // area administrator -> login administrator, selain itu -> login pelanggan
         $middleware->redirectGuestsTo(function (Request $request) {
-            return ($request->routeIs('admin.*') || $request->is('putriayurentbike/admin*'))
-                ? route('admin.login')
-                : route('user.auth.login');
+            return ($request->routeIs('administrator.*') || $request->is('putriayurentbike/administrator*'))
+                ? route('administrator.login')
+                : route('pelanggan.auth.login');
         });
 
-        // User yang sudah login membuka halaman khusus tamu (login/register)
+        // Pelanggan yang sudah login membuka halaman khusus tamu (login/register)
         $middleware->redirectUsersTo(fn (Request $request) => route('beranda'));
 
         $middleware->validateCsrfTokens(except: ['xendit/webhook']);

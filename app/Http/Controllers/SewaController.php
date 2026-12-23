@@ -26,11 +26,11 @@ class SewaController extends Controller
         try {
             [$hari, $total] = $this->hitung($motor, $mulai, $selesai);
         } catch (ValidationException $e) {
-            return redirect()->route('user.motor.detail', $motor->id)
+            return redirect()->route('pelanggan.motor.detail', $motor->id)
                 ->with('gagal', collect($e->errors())->flatten()->first());
         }
 
-        return view('user.sewa.create', compact('motor', 'mulai', 'selesai', 'hari', 'total'));
+        return view('pelanggan.sewa.create', compact('motor', 'mulai', 'selesai', 'hari', 'total'));
     }
 
     public function store(Request $request, Motor $motor, XenditService $xendit)
@@ -44,7 +44,7 @@ class SewaController extends Controller
         [$hari, $total] = $this->hitung($motor, $data['mulai'], $data['selesai']);
 
         $payment = Payment::create([
-            'user_id'         => $request->user()->id,
+            'pelanggan_id'         => $request->user()->id,
             'motor_id'        => $motor->id,
              'nama_motor'      => Str::startsWith(Str::lower($motor->nama), Str::lower($motor->merk))
                 ? $motor->nama
@@ -108,7 +108,7 @@ class SewaController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('user.sewa.riwayat', compact('payments', 'tampil'));
+        return view('pelanggan.sewa.riwayat', compact('payments', 'tampil'));
     }
 
     /** Validasi tanggal + ketersediaan, lalu kembalikan [jumlah hari, total]. */
@@ -153,5 +153,24 @@ class SewaController extends Controller
         }
 
         return [$hari, $hari * (float) $motor->harga_per_hari];
+    }
+
+
+    public function invoice(Payment $payment)
+    {
+        abort_unless($payment->pelanggan_id == auth('web')->id(), 403);
+        abort_unless(in_array($payment->status, [Payment::STATUS_SUCCESS, Payment::STATUS_SELESAI]), 404);
+
+        return view('pelanggan.sewa.invoice', compact('payment'));
+    }
+
+
+        public function unduhInvoice(Payment $payment)
+    {
+        abort_unless($payment->pelanggan_id == auth('web')->id(), 403);
+        abort_unless(in_array($payment->status, [Payment::STATUS_SUCCESS, Payment::STATUS_SELESAI]), 404);
+
+        return \Barryvdh\DomPDF\Facade\Pdf::loadView('pelanggan.sewa.invoice_pdf', compact('payment'))
+            ->download('INV-' . str_pad($payment->id, 6, '0', STR_PAD_LEFT) . '.pdf');
     }
 }

@@ -12,7 +12,7 @@ class KategoriSeeder extends Seeder
      */
     public function run(): void
     {
-        $daftarKategori = ['Matic', 'Sport', 'Bebek', 'Trail'];
+        $daftarKategori = ['Matic', 'Sport', 'Bebek'];
  
         foreach ($daftarKategori as $nama) {
             // updateOrCreate agar seeder aman dijalankan berulang kali

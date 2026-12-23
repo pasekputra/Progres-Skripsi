@@ -2,19 +2,19 @@
 
 namespace App\Http\Resources;
 
-use App\Models\Admin;
+use App\Models\Administrator;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * Resource untuk model Payment (transaksi sewa motor).
- * Data internal (id_xendit, data pelanggan) hanya tampil untuk admin.
+ * Data internal (id_xendit, data pelanggan) hanya tampil untuk administrator.
  */
 class PaymentResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        $isAdmin = $request->user() instanceof Admin;
+        $isAdministrator = $request->user() instanceof Administrator;
 
         return [
             'id'                   => $this->id,
@@ -34,15 +34,15 @@ class PaymentResource extends JsonResource
             // Motor hanya tampil jika di-load: Payment::with('motor')
             'motor'                => new MotorResource($this->whenLoaded('motor')),
 
-            // Khusus admin
-            'id_xendit'            => $this->when($isAdmin, $this->id_xendit),
+            // Khusus administrator
+            'id_xendit'            => $this->when($isAdministrator, $this->id_xendit),
             'pelanggan'            => $this->when(
-                $isAdmin && $this->relationLoaded('user'),
+                $isAdministrator && $this->relationLoaded('pelanggan'),
                 fn () => [
-                    'id'       => $this->user->id,
-                    'nama'     => $this->user->nama,
-                    'email'    => $this->user->email,
-                    'whatsapp' => $this->user->whatsapp,
+                    'id'       => $this->pelanggan->id,
+                    'nama'     => $this->pelanggan->nama,
+                    'email'    => $this->pelanggan->email,
+                    'whatsapp' => $this->pelanggan->whatsapp,
                 ]
             ),
         ];

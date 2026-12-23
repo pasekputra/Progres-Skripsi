@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Models\Motor;
 use App\Models\Payment;
-use App\Models\User;
+use App\Models\Pelanggan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -15,16 +15,16 @@ class PembayaranService
      * Dipanggil saat pelanggan membuka halaman riwayat.
      * Menutup pesanan pending yang sudah basi, lalu menanyakan sisanya ke Xendit.
      */
-    public function perbaruiStatusPending(User $user): void
+    public function perbaruiStatusPending(Pelanggan $pelanggan): void
     {
         // Invoice berlaku 1 jam, jadi pending lebih dari 24 jam pasti tidak bisa dibayar lagi.
-        $user->payments()
+        $pelanggan->payments()
             ->where('status', Payment::STATUS_PENDING)
             ->where('created_at', '<', now()->subDay())
             ->update(['status' => Payment::STATUS_EXPIRED]);
 
         // Pending yang masih baru ditanyakan ke Xendit (tanpa menunggu webhook).
-        $user->payments()
+        $pelanggan->payments()
             ->where('status', Payment::STATUS_PENDING)
             ->whereNotNull('id_xendit')
             ->latest()

@@ -18,7 +18,7 @@ class Payment extends Model
     protected $table = 'payments';
 
     protected $fillable = [
-        'user_id',
+        'pelanggan_id',
         'motor_id',
         'nama_motor',
         'tanggal_mulai',
@@ -50,9 +50,9 @@ class Payment extends Model
     */
 
     /** Pembayaran dimiliki oleh satu pelanggan. */
-    public function user()
+    public function pelanggan()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(Pelanggan::class, 'pelanggan_id');
     }
 
     /** Pembayaran merujuk ke satu motor. */

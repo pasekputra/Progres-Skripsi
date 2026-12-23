@@ -62,7 +62,7 @@ class Notifikasi extends Model
     |--------------------------------------------------------------------------
     */
 
-    /** Penerima notifikasi (User atau Admin). */
+    /** Penerima notifikasi (User atau Administrator). */
     public function notifiable()
     {
         return $this->morphTo();

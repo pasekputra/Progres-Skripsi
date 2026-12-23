@@ -5,7 +5,7 @@ Migrasi Laravel diurutkan berdasarkan **filename timestamp**, bukan urutan logis
 
 **Contoh error:**
 - `motor` (081412) dijalankan sebelum `kategori` (081417) → `Failed to open the referenced table 'kategori'`
-- `payments` (081422) dijalankan sebelum `user` (081427) → `Table 'user' doesn't exist`
+- `payments` (081422) dijalankan sebelum `pelanggan` (081420) → `Table 'pelanggan' doesn't exist`
 
 ## Solusi
 
@@ -17,8 +17,8 @@ Migrasi Laravel diurutkan berdasarkan **filename timestamp**, bukan urutan logis
 |-------|------|--------|
 | kategori | `2026_10_15_081410_kategori.php` | Dijalankan pertama |
 | motor | `2026_10_15_081412_motor.php` | Dijalankan setelah kategori |
-| user | `2026_10_15_081420_user.php` | Dijalankan pertama |
-| payments | `2026_10_15_081422_payments.php` | Dijalankan setelah user |
+| pelanggan | `2026_10_15_081420_pelanggan.php` | Dijalankan pertama |
+| payments | `2026_10_15_081422_payments.php` | Dijalankan setelah pelanggan |
 
 ### 2. Cara memperbaiki migration yang sudah ada
 ```powershell

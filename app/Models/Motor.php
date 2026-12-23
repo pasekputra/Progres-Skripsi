@@ -19,6 +19,7 @@ class Motor extends Model
     'nama',
     'plat_nomor',
     'merk',
+    'cc',
     'tahun_produksi',
     'harga_per_hari',
     'gambar',
@@ -29,7 +30,8 @@ class Motor extends Model
     protected function casts(): array
     {
         return [
-            'tahun_produksi'           => 'integer',
+            'cc'             => 'integer',
+            'tahun_produksi' => 'integer',
             'harga_per_hari' => 'decimal:2',
         ];
     }

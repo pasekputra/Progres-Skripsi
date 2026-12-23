@@ -18,6 +18,7 @@ class MotorResource extends JsonResource
             'nama'           => $this->nama,
             'plat_nomor'   => $this->plat_nomor,
             'merk'           => $this->merk,
+            'cc'         => $this->cc,
             'tahun_produksi' => $this->tahun_produksi,
             'harga_per_hari' => (float) $this->harga_per_hari,
             // URL lengkap gambar (asumsi disimpan di storage/app/public/motor).
