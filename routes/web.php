@@ -112,6 +112,7 @@ Route::prefix('/putriayurentbike')->group(function () {
     Route::get('/', [PelangganController::class, 'beranda'])->name('beranda');
     Route::get('/tentang', [PelangganController::class, 'tentang'])->name('tentang');
     Route::get('/kontak', [PelangganController::class, 'kontak'])->name('kontak');
+    Route::view('syarat-ketentuan', 'pelanggan.syarat')->name('syarat');
 
     Route::get('/motor', [PelangganController::class, 'motor'])->name('pelanggan.motor');
     Route::get('/motor/{id}', [PelangganController::class, 'motorDetail'])->whereNumber('id')->name('pelanggan.motor.detail');

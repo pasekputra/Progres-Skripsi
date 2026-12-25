@@ -54,14 +54,14 @@
                            placeholder="Cari nama atau merk motor…" class="{{ $inputKelas }} pl-11">
                 </div>
 
-                <select name="sort" onchange="this.form.submit()" aria-label="Urutkan" class="{{ $inputKelas }} cursor-pointer">
+               <select name="sort" aria-label="Urutkan" class="{{ $inputKelas }} cursor-pointer">
                     @foreach ($opsiUrut as $nilai => $label)
                         <option value="{{ $nilai }}" @selected($sort === $nilai)>{{ $label }}</option>
                     @endforeach
                 </select>
 
                 <button type="submit"
-                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-ink shadow-[0_6px_16px_rgba(245,130,32,.28)] transition hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto">
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold cursor-pointer text-ink shadow-[0_6px_16px_rgba(245,130,32,.28)] transition hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 sm:w-auto">
                     <i data-lucide="search" class="size-[18px]"></i> Cari
                 </button>
             </form>

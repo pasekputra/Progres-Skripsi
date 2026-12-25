@@ -50,12 +50,13 @@ return redirect()->route('beranda');
     public function simpan(Request $request)
     {
         $data = $request->validate([
-            'nama'     => ['required', 'string', 'max:100'],
+            'nama' => ['required', 'string', 'max:100', 'regex:/^[\pL\s.\'-]+$/u'],
             'email'    => ['required', 'email', 'max:100', 'unique:pelanggan,email'],
             'whatsapp' => ['required', 'regex:/^(\+?62|0)8[0-9]{8,12}$/'],
             'alamat'   => ['required', 'string', 'max:500'],
             'password' => ['required', 'confirmed', Password::min(8)],
         ], [
+            'nama.regex' => 'Nama hanya boleh berisi huruf, spasi, titik, tanda petik, dan strip.',
             'email.unique'       => 'Email sudah terdaftar.',
             'whatsapp.regex'     => 'Nomor WhatsApp tidak valid (contoh: 081234567890).',
             'password.confirmed' => 'Konfirmasi kata sandi tidak sama.',

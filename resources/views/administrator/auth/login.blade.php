@@ -82,7 +82,7 @@
 
                 <button type="submit"
                         class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand py-3.5 text-sm font-bold text-ink shadow-lg shadow-brand/30 transition hover:-translate-y-0.5 hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
-                    Masuk <i data-lucide="arrow-right" class="size-[18px]"></i>
+                    Login 
                 </button>
             </form>
         </div>

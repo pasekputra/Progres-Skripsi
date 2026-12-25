@@ -141,7 +141,7 @@
             <h2 class="mb-3 text-[clamp(28px,3.4vw,38px)] font-normal leading-[1.2] tracking-[-.02em]">Jelajah Bali dengan tenang</h2>
             <p class="mb-7 max-w-[420px] text-[15px] text-muted">Kami memastikan setiap perjalananmu terasa aman dan menyenangkan, sejak pemesanan hingga motor kembali.</p>
             <x-pelanggan.button :href="route('tentang')">
-                Kenali Kami <i data-lucide="arrow-right" class="size-[18px]"></i>
+                Kenali Kami 
             </x-pelanggan.button>
         </div>
 
@@ -167,7 +167,7 @@
                 <p class="text-[15px] text-muted">Pilih motor favoritmu dan mulai perjalanan yang tak terlupakan.</p>
             </div>
             <x-pelanggan.button :href="route('pelanggan.motor')">
-                Pilih Motor Sekarang <i data-lucide="arrow-right" class="size-[18px]"></i>
+                Pilih Motor Sekarang 
             </x-pelanggan.button>
         </div>
     </x-pelanggan.container>

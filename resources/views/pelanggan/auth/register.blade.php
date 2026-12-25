@@ -1,6 +1,6 @@
 @extends('layouts.auth_pelanggan_layout')
 
-@section('title', 'Daftar | ' . config('rental.nama'))
+@section('title', 'Registrasi | ' . config('rental.nama'))
 
 {{-- Panel kiri (tampil di layar >= lg) --}}
 @section('panel')
@@ -8,7 +8,7 @@
         $langkah = [
             'Isi data dirimu dengan lengkap dan benar.',
             'Pilih motor, tentukan tanggal sewa, lalu bayar online.',
-            'Pantau status pembayaran dan masa sewamu dari akun.',
+            'Pantau status pembayaran dan masa sewamu dari sistem.',
         ];
     @endphp
 
@@ -26,7 +26,7 @@
 @endsection
 
 @section('panel_catatan')
-    <p>Cukup daftar saat kamu siap memesan. Melihat motor tidak perlu akun.</p>
+    <p>Cukup daftar saat kamu siap memesan. Melihat motor tidak perlu akun.</p>beranda
 @endsection
 
 {{-- Form --}}
@@ -38,14 +38,13 @@
     </div>
 
     <form method="POST" action="{{ route('pelanggan.auth.register.proses') }}" class="space-y-5">
+       
         @csrf
-
-        <x-pelanggan.input label="Nama lengkap" name="nama" placeholder="Nama sesuai identitas" autocomplete="name" />
+        <x-pelanggan.input label="Nama lengkap" name="nama" placeholder="Nama sesuai identitas" autocomplete="name" oninput="this.value = this.value.replace(/[0-9]/g, '')" />
         <x-pelanggan.input label="Email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" />
         <x-pelanggan.input label="Nomor WhatsApp" name="whatsapp" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" inputmode="tel"
                       hint="Dipakai untuk menghubungi kamu terkait pesanan." />
         <x-pelanggan.input label="Alamat" name="alamat" type="textarea" placeholder="Alamat tempat tinggal" autocomplete="street-address" />
-
         {{-- Satu kolom di HP, dua kolom mulai layar sm. Ikon mata ditangani komponen x-pelanggan.input --}}
         <div class="grid gap-5 sm:grid-cols-2">
             <x-pelanggan.input label="Kata sandi" name="password" type="password" placeholder="Minimal 8 karakter" autocomplete="new-password" />
@@ -54,7 +53,7 @@
 
         <button type="submit"
                 class="inline-flex w-full items-center cursor-pointer justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-ink shadow-[0_6px_16px_rgba(245,130,32,.28)] transition hover:bg-brand-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
-            Registrasi <i data-lucide="arrow-right" class="size-[18px]"></i>
+            Registrasi</i>
         </button>
     </form>
 

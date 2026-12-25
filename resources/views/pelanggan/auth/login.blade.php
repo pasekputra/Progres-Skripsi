@@ -68,7 +68,7 @@
 
     <p class="mt-6 text-center text-sm text-muted sm:mt-7">
         Belum punya akun?
-        <a href="{{ route('pelanggan.auth.register') }}" class="font-semibold text-brand-dark hover:text-brand">Daftar sekarang</a>
+        <a href="{{ route('pelanggan.auth.register') }}" class="font-semibold text-brand-dark hover:text-brand">Registrasi sekarang</a>
     </p>
     <p class="mt-2 text-center text-sm text-muted">
         atau <a href="{{ route('pelanggan.motor') }}" class="font-semibold text-brand-dark hover:text-brand">lihat daftar motor dulu</a>

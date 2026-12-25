@@ -62,7 +62,7 @@
                             <i data-lucide="bell" class="size-6"></i>
                         </span>
                         <h2 class="mb-1 text-lg font-medium">Belum ada notifikasi</h2>
-                        <p class="text-sm text-muted">Pengingat muncul otomatis saat ada sewa yang mendekati atau melewati batas.</p>
+                        <p class="text-sm text-muted">Pengingat muncul otomatis saat ada sewa yang mendekati atau mencapai batas.</p>
                     </div>
                 @else
                     {{-- Daftar --}}

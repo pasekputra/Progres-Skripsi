@@ -17,7 +17,8 @@ class PelangganController extends Controller
             ->when($cari !== '', function ($query) use ($cari) {
                 $query->where(function ($q) use ($cari) {
                     $q->where('nama', 'like', "%{$cari}%")
-                      ->orWhere('email', 'like', "%{$cari}%");
+                      ->orWhere('email', 'like', "%{$cari}%")
+                      ->orWhere('whatsapp', 'like', "%{$cari}%");
                 });
             })
             ->orderBy('nama')

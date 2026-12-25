@@ -7,15 +7,15 @@
         <x-slot:actions>
             {{-- HP: form selebar layar, kolom cari melebar. sm ke atas: lebar tetap di kanan. --}}
             <form method="GET" action="{{ route('administrator.pelanggan.index') }}" class="flex w-full items-center gap-2 sm:w-auto">
-                <input type="text" name="q" value="{{ $cari }}" placeholder="Cari nama atau email..."
+                <input type="text" name="q" value="{{ $cari }}" placeholder="Cari data pelanggan.."
                        class="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2.5 text-sm focus:border-orange-400 focus:outline-none focus:ring-1 focus:ring-orange-400 sm:w-64 sm:flex-none">
                 <button type="submit"
-                        class="shrink-0 rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-600">
+                        class="shrink-0 rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white cursor-pointer hover:bg-orange-600">
                     Cari
                 </button>
                 @if ($cari !== '')
                     <a href="{{ route('administrator.pelanggan.index') }}"
-                       class="shrink-0 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 hover:bg-gray-50">
+                       class="shrink-0 rounded-lg border border-gray-200 bg-white px-4 py-2.5 cursor-pointer text-sm font-semibold text-gray-600 hover:bg-gray-50">
                         Reset
                     </a>
                 @endif
